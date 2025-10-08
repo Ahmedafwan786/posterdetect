@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posture & Screen Break Reminder (Fallback)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<!-- TensorFlow (optional) -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@0.0.7/dist/pose-detection.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">🧍</div>
+        <div>
+          <div class="title">Posture & Screen Break Reminder</div>
+          <div class="subtitle">Stay active • Protect your posture • 20-20-20 rule</div>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="interval" class="select">
+          <option value="60000">Every 1 minute (test)</option>
+          <option value="900000" selected>Every 15 minutes</option>
+          <option value="1800000">Every 30 minutes</option>
+          <option value="custom">Custom</option>
+        </select>
+        <input id="customMinutes" class="input" type="number" placeholder="minutes" style="display:none; width:120px;">
+        <button id="startBtn" class="btn">Start</button>
+        <button id="stopBtn" class="btn secondary">Stop</button>
+        <button id="testBtn" class="btn secondary">Test</button>
+        <button id="installBtn" class="install-btn" style="display:none;">Install App</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="left card">
+        <div class="posture-visual">
+          <div class="figure">
+            <div class="spine"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:700; color:var(--neon);">Posture Detection</div>
+            <div>
+              <button id="toggleCamBtn" class="btn secondary">Enable Camera</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <div style="position:relative; display:inline-block;">
+              <video id="webcam" width="320" height="240" autoplay playsinline style="display:none; border-radius:8px; border:1px solid rgba(255,255,255,0.04)"></video>
+              <canvas id="overlay" width="320" height="240" style="display:none; position:absolute; left:0; top:0;"></canvas>
+            </div>
+          </div>
+          <div class="small" style="margin-top:8px;">Note: Allow camera access when prompted. Detection runs locally in browser. If MoveNet doesn't load, app uses a lightweight fallback.</div>
+        </div>
+
+        <div class="status" id="statusText">Status</div>
+        <div class="tips card">
+          <div id="tipText"></div>
+        </div>
+      </div>
+
+      <div class="right card">
+        <div style="text-align:center; margin-bottom:12px;">
+          <div class="pulse" id="pulse"></div>
+        </div>
+        <div style="text-align:center; margin-bottom:12px;">
+          <div style="font-weight:700; color:var(--neon);">Quick Controls</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-direction:column; align-items:stretch;">
+          <button id="startBtnSide" class="btn" onclick="document.getElementById('startBtn').click()">Start</button>
+          <button class="btn secondary" onclick="document.getElementById('stopBtn').click()">Stop</button>
+          <button class="btn secondary" onclick="document.getElementById('testBtn').click()">Test</button>
+        </div>
+        <hr style="border-color: rgba(255,255,255,0.04); margin:12px 0;">
+        <div class="small">Team Members</div>
+        <ul id="teamList" class="team-list"></ul>
+        <div class="footer">
+          <div class="small">Mini Project Coordinators:<br>Dr. Jasna SB & Dr. Prakasha</div>
+          <div class="small">Contact: <a href="mailto:yourname@example.com">yourname@example.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+<script src="pose.js"></script>
+</body>
+</html>
